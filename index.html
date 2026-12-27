@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบทดสอบวิชา วิศวกรรมระบบควบคุม — บทที่ 1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0b192c',
+              800: '#102a43',
+              700: '#1d3e5e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+    }
+    h1, h2, h3, h4, button, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-navy-900">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-navy-900 via-navy-800 to-teal-900 text-white shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center shrink-0">
+          <!-- Engineering Gear / Control Icon -->
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-heading tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/30 mb-1.5">
+            Control System Engineering • Interactive Quiz
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold leading-snug text-white">
+            แบบทดสอบวิชา วิศวกรรมระบบควบคุม
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-0.5">
+            บทที่ 1: พื้นฐานวิศวกรรมระบบควบคุม (Basic Control Engineering)
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Section Tabs -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-2 sm:gap-3">
+        <button id="tab-part1" onclick="switchTab('part1')" class="flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-teal-500 text-white shadow-md shadow-teal-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          ตอนที่ 1: ปรนัย (10 ข้อ)
+        </button>
+        <button id="tab-part2" onclick="switchTab('part2')" class="flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white/10 text-slate-200 hover:bg-white/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          ตอนที่ 2: อัตนัย (3 ข้อ พร้อมเฉลย)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== PART 1: MULTIPLE CHOICE ==================== -->
+    <section id="section-part1" class="fade-in">
+
+      <!-- Mode Selector Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-sm text-slate-600 font-heading font-medium">
+          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span>โหมดการทำข้อสอบ:</span>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 w-full sm:w-auto">
+          <button id="mode-practice" onclick="setMode('practice')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-teal-700 shadow-sm">
+            โหมดฝึกหัด (เฉลยทันที)
+          </button>
+          <button id="mode-exam" onclick="setMode('exam')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+            โหมดสอบจริง (สรุปตอนจบ)
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Container -->
+      <div id="quiz-container">
+        <!-- Progress & Status -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-sm font-heading mb-2">
+            <span id="question-counter" class="font-semibold text-navy-800">ข้อ 1 / 10</span>
+            <div class="flex items-center gap-3">
+              <span id="live-score-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-semibold text-xs sm:text-sm">
+                คะแนน: 0 / 10
+              </span>
+              <span id="exam-answered-badge" class="hidden px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-medium text-xs sm:text-sm">
+                ตอบแล้ว: 0 / 10
+              </span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+          <div class="flex items-start gap-3 mb-6">
+            <span id="question-num-badge" class="w-9 h-9 rounded-xl bg-navy-800 text-white font-heading font-bold flex items-center justify-center shrink-0 text-sm">
+              1
+            </span>
+            <h2 id="question-text" class="text-lg sm:text-xl font-heading font-semibold text-navy-900 leading-relaxed pt-0.5">
+              <!-- Question text rendered here -->
+            </h2>
+          </div>
+
+          <!-- Choices Grid -->
+          <div id="choices-container" class="space-y-3">
+            <!-- Choice buttons rendered here -->
+          </div>
+
+          <!-- Explanation Box (Practice Mode) -->
+          <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border fade-in">
+            <div class="flex items-start gap-3">
+              <div id="explanation-icon" class="shrink-0 mt-0.5"></div>
+              <div>
+                <h4 id="explanation-title" class="font-heading font-semibold text-sm sm:text-base mb-1"></h4>
+                <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium text-sm sm:text-base transition-all">
+              ← ข้อก่อนหน้า
+            </button>
+            <div class="flex-1"></div>
+            <button id="btn-next" onclick="nextQuestion()" disabled class="px-6 py-2.5 rounded-xl bg-teal-600 text-white font-medium text-sm sm:text-base shadow-sm hover:bg-teal-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+              ข้อถัดไป →
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Mode Quick Navigator -->
+        <div id="exam-nav-panel" class="hidden mt-5 bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs font-heading text-slate-500 mb-2.5">ข้ามไปยังข้อที่ต้องการ:</p>
+          <div id="exam-nav-dots" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Summary Screen -->
+      <div id="summary-container" class="hidden fade-in">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-teal-50 border-4 border-teal-500 mb-4">
+            <div class="text-center">
+              <span id="summary-score" class="text-3xl font-heading font-bold text-navy-900">0</span>
+              <span class="text-sm text-slate-500 font-heading">/10</span>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-heading font-bold text-navy-900">สรุปผลคะแนนตอนที่ 1</h2>
+          <p id="summary-percent" class="text-teal-700 font-heading font-semibold text-lg mt-1">คิดเป็น 0%</p>
+
+          <div id="summary-level-badge" class="inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-heading font-medium"></div>
+          <p id="summary-message" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mt-3"></p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="toggleReviewAll()" id="btn-review-toggle" class="w-full sm:w-auto px-6 py-3 rounded-xl border-2 border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white font-medium text-sm sm:text-base transition-all">
+              ทบทวนคำตอบทั้งหมด
+            </button>
+            <button onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-600 text-white hover:bg-teal-700 font-medium text-sm sm:text-base shadow-sm transition-all">
+              ทำแบบทดสอบใหม่
+            </button>
+          </div>
+        </div>
+
+        <!-- Review All Answers List -->
+        <div id="review-all-container" class="hidden mt-6 space-y-4 fade-in">
+          <h3 class="font-heading font-bold text-lg text-navy-900 px-1">ทบทวนคำตอบทั้งหมด (10 ข้อ)</h3>
+          <div id="review-list" class="space-y-4"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== PART 2: SUBJECTIVE ==================== -->
+    <section id="section-part2" class="hidden fade-in space-y-6">
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <svg class="w-6 h-6 text-teal-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="text-sm sm:text-base text-teal-900">
+          <span class="font-heading font-semibold">คำแนะนำ:</span> ลองพิมพ์แนวคำตอบของตนเองลงในช่องด้านล่างก่อน จากนั้นคลิกปุ่ม <strong>"ดูแนวคำตอบ"</strong> เพื่อเปรียบเทียบและทบทวนความเข้าใจ
+        </div>
+      </div>
+
+      <!-- Subjective Q1 -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="px-3 py-1 rounded-lg bg-navy-800 text-white font-heading font-semibold text-xs sm:text-sm shrink-0">ข้อ 1</span>
+          <h3 class="font-heading font-semibold text-base sm:text-lg text-navy-900 leading-relaxed">
+            จงอธิบายองค์ประกอบและวาดโครงสร้างบล็อกไดอะแกรมพื้นฐานของระบบควบคุมแบบปิด (Closed-loop Control System)
+          </h3>
+        </div>
+        <textarea rows="4" placeholder="พิมพ์คำตอบหรือสรุปองค์ประกอบสำคัญของคุณที่นี่..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-slate-50/50"></textarea>
+        <div class="mt-4">
+          <button onclick="toggleEssayAnswer(1)" id="btn-essay-1" class="px-4 py-2.5 rounded-xl bg-navy-800 text-white hover:bg-navy-700 text-sm font-medium transition-all inline-flex items-center gap-2">
+            <span>ดูแนวคำตอบ</span>
+            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+        </div>
+
+        <!-- Model Answer 1 with SVG Block Diagram -->
+        <div id="essay-ans-1" class="hidden mt-5 pt-5 border-t border-slate-200 fade-in">
+          <h4 class="font-heading font-semibold text-teal-700 mb-3">แนวคำตอบและโครงสร้างบล็อกไดอะแกรม:</h4>
+
+          <!-- Responsive Inline SVG Block Diagram -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 overflow-x-auto mb-4">
+            <svg viewBox="0 0 760 250" class="w-full min-w-[580px] h-auto" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#102a43" />
+                </marker>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+              </defs>
+
+              <!-- Reference Input Arrow -->
+              <line x1="20" y1="100" x2="122" y2="100" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+              <text x="68" y="82" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="600" fill="#102a43">อินพุตอ้างอิง</text>
+              <text x="68" y="96" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#475569">(Reference Input, r)</text>
+
+              <!-- Summing Point 1 -->
+              <circle cx="145" cy="100" r="18" fill="#ffffff" stroke="#102a43" stroke-width="2.2" />
+              <line x1="132" y1="87" x2="158" y2="113" stroke="#cbd5e1" stroke-width="1.5" />
+              <line x1="158" y1="87" x2="132" y2="113" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="131" y="95" font-family="Prompt, sans-serif" font-size="13" font-weight="700" fill="#0d9488">+</text>
+              <text x="145" y="131" text-anchor="middle" font-family="Prompt, sans-serif" font-size="15" font-weight="700" fill="#dc2626">−</text>
+
+              <!-- Error Arrow -->
+              <line x1="163" y1="100" x2="236" y2="100" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+              <text x="200" y="82" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="600" fill="#0d9488">ค่าผิดพลาด</text>
+              <text x="200" y="96" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#475569">(Error, e)</text>
+
+              <!-- Controller Box -->
+              <rect x="242" y="72" width="130" height="56" rx="10" fill="#0d9488" stroke="#0f766e" stroke-width="2" />
+              <text x="307" y="97" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="600" fill="#ffffff">ตัวควบคุม</text>
+              <text x="307" y="114" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#ccfbf1">(Controller)</text>
+
+              <!-- Control Signal to Disturbance Summing Point -->
+              <line x1="372" y1="100" x2="424" y2="100" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <!-- Disturbance Summing Point -->
+              <circle cx="442" cy="100" r="14" fill="#ffffff" stroke="#102a43" stroke-width="2" />
+              <text x="442" y="105" text-anchor="middle" font-family="Prompt, sans-serif" font-size="14" font-weight="700" fill="#102a43">+</text>
+
+              <!-- Disturbance Arrow -->
+              <line x1="442" y1="30" x2="442" y2="80" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)" />
+              <text x="442" y="18" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="600" fill="#dc2626">สัญญาณรบกวน (Disturbance)</text>
+
+              <!-- Arrow to Plant -->
+              <line x1="456" y1="100" x2="494" y2="100" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <!-- Plant / Process Box -->
+              <rect x="500" y="72" width="140" height="56" rx="10" fill="#102a43" stroke="#0b192c" stroke-width="2" />
+              <text x="570" y="97" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="600" fill="#ffffff">พลานต์ / กระบวนการ</text>
+              <text x="570" y="114" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#cbd5e1">(Plant / Process)</text>
+
+              <!-- Output Arrow -->
+              <line x1="640" y1="100" x2="735" y2="100" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+              <text x="695" y="82" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="600" fill="#102a43">เอาต์พุต</text>
+              <text x="695" y="96" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#475569">(Output, c)</text>
+
+              <!-- Take-off Point -->
+              <circle cx="672" cy="100" r="4.5" fill="#102a43" />
+
+              <!-- Feedback Path -->
+              <polyline points="672,100 672,195 496,195" fill="none" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <!-- Sensor Box -->
+              <rect x="340" y="168" width="150" height="52" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+              <text x="415" y="191" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">เซนเซอร์ / อุปกรณ์วัด</text>
+              <text x="415" y="208" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#0c4a6e">(Sensor / Feedback)</text>
+
+              <!-- Feedback Return to Summing Point -->
+              <polyline points="340,195 145,195 145,124" fill="none" stroke="#102a43" stroke-width="2.2" marker-end="url(#arrow)" />
+              <text x="242" y="187" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="500" fill="#475569">สัญญาณป้อนกลับ (Feedback Signal, b)</text>
+            </svg>
+          </div>
+
+          <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <li><strong>อินพุตอ้างอิง (Reference Input):</strong> ค่าเป้าหมาย (Set Point) ที่ต้องการให้ระบบควบคุม</li>
+            <li><strong>อุปกรณ์เปรียบเทียบ (Summing Point):</strong> นำอินพุตอ้างอิงมาลบกับสัญญาณป้อนกลับ เพื่อหา <strong>ค่าผิดพลาด (Error = r − b)</strong></li>
+            <li><strong>ตัวควบคุม (Controller):</strong> รับค่าผิดพลาดมาคำนวณและสร้างสัญญาณควบคุมเพื่อลดความผิดพลาด</li>
+            <li><strong>พลานต์ / กระบวนการ (Plant / Process):</strong> ระบบหรือเครื่องจักรที่ถูกควบคุม (อาจได้รับผลกระทบจาก <strong>สัญญาณรบกวน / Disturbance</strong>)</li>
+            <li><strong>เซนเซอร์ (Sensor):</strong> ตรวจวัดค่าเอาต์พุตจริงแล้วส่งกลับเป็นสัญญาณป้อนกลับ (Feedback) ไปยังจุดเปรียบเทียบอย่างต่อเนื่อง</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Subjective Q2 -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="px-3 py-1 rounded-lg bg-navy-800 text-white font-heading font-semibold text-xs sm:text-sm shrink-0">ข้อ 2</span>
+          <h3 class="font-heading font-semibold text-base sm:text-lg text-navy-900 leading-relaxed">
+            จงวิเคราะห์ระบบรดน้ำต้นไม้อัตโนมัติแบบวัดความชื้นในดิน (Soil Moisture Controlled Sprinkler) ว่าเป็นระบบแบบเปิดหรือแบบปิด พร้อมระบุ Input, Sensor, Controller, Plant/Process, Output และ Disturbance
+          </h3>
+        </div>
+        <textarea rows="4" placeholder="พิมพ์การวิเคราะห์องค์ประกอบของระบบที่นี่..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-slate-50/50"></textarea>
+        <div class="mt-4">
+          <button onclick="toggleEssayAnswer(2)" id="btn-essay-2" class="px-4 py-2.5 rounded-xl bg-navy-800 text-white hover:bg-navy-700 text-sm font-medium transition-all inline-flex items-center gap-2">
+            <span>ดูแนวคำตอบ</span>
+            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+        </div>
+
+        <div id="essay-ans-2" class="hidden mt-5 pt-5 border-t border-slate-200 fade-in space-y-3 text-sm sm:text-base text-slate-700">
+          <p class="font-heading font-semibold text-teal-700">แนวคำตอบ:</p>
+          <p>
+            <strong>ประเภทของระบบ:</strong> เป็น <strong>ระบบควบคุมแบบปิด (Closed-loop Control System)</strong> เนื่องจากมีการตรวจวัดความชื้นจริงในดินแล้วป้อนกลับมาเปรียบเทียบกับค่าความชื้นที่ตั้งไว้ เพื่อสั่งเปิดหรือปิดวาล์วน้ำโดยอัตโนมัติ
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-heading font-semibold text-navy-900 block">Input (Set Point):</span>
+              ระดับความชื้นในดินเป้าหมายที่ตั้งค่าไว้
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-heading font-semibold text-navy-900 block">Sensor:</span>
+              เซนเซอร์วัดความชื้นในดิน (Soil Moisture Sensor)
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-heading font-semibold text-navy-900 block">Controller:</span>
+              ไมโครคอนโทรลเลอร์ / ชุดควบคุมที่สั่งเปิด-ปิดโซลินอยด์วาล์ว
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-heading font-semibold text-navy-900 block">Plant / Process:</span>
+              หัวสปริงเกลอร์ ระบบท่อจ่ายน้ำ และแปลงดิน
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-heading font-semibold text-navy-900 block">Output:</span>
+              ค่าความชื้นจริงภายในดิน
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <span class="font-heading font-semibold text-red-700 block">Disturbance:</span>
+              ฝนตก แสงแดดจัด อุณหภูมิสูง หรือลมแรงที่ทำให้ดินแห้งเร็วขึ้น
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Subjective Q3 -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="px-3 py-1 rounded-lg bg-navy-800 text-white font-heading font-semibold text-xs sm:text-sm shrink-0">ข้อ 3</span>
+          <h3 class="font-heading font-semibold text-base sm:text-lg text-navy-900 leading-relaxed">
+            จงเปรียบเทียบความแตกต่างระหว่าง Servomechanisms และ Automatic Regulating System ในด้านเป้าหมาย ลักษณะเอาต์พุต พร้อมยกตัวอย่างอย่างละ 2 ตัวอย่าง
+          </h3>
+        </div>
+        <textarea rows="4" placeholder="พิมพ์ตารางหรือข้อเปรียบเทียบของคุณที่นี่..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-slate-50/50"></textarea>
+        <div class="mt-4">
+          <button onclick="toggleEssayAnswer(3)" id="btn-essay-3" class="px-4 py-2.5 rounded-xl bg-navy-800 text-white hover:bg-navy-700 text-sm font-medium transition-all inline-flex items-center gap-2">
+            <span>ดูแนวคำตอบ</span>
+            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+        </div>
+
+        <div id="essay-ans-3" class="hidden mt-5 pt-5 border-t border-slate-200 fade-in">
+          <p class="font-heading font-semibold text-teal-700 mb-3">แนวคำตอบ:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
+              <thead>
+                <tr class="bg-navy-800 text-white font-heading">
+                  <th class="p-3 rounded-tl-xl">หัวข้อเปรียบเทียบ</th>
+                  <th class="p-3">Servomechanisms</th>
+                  <th class="p-3 rounded-tr-xl">Automatic Regulating System</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 border border-slate-200">
+                <tr class="bg-white">
+                  <td class="p-3 font-heading font-semibold text-navy-900">เป้าหมายหลัก</td>
+                  <td class="p-3 text-slate-700">เน้นการ <strong>ติดตาม (Tracking)</strong> ให้เอาต์พุตเคลื่อนที่ตามอินพุตที่เปลี่ยนแปลงตลอดเวลา</td>
+                  <td class="p-3 text-slate-700">เน้นการ <strong>รักษาค่าให้คงที่ (Regulation)</strong> ตามค่าอ้างอิง แม้มีสิ่งรบกวนเข้ามา</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="p-3 font-heading font-semibold text-navy-900">ลักษณะเอาต์พุต</td>
+                  <td class="p-3 text-slate-700">ตัวแปรทางกล ได้แก่ <strong>ตำแหน่ง (Position), ความเร็ว (Velocity), หรืออัตราเร่ง (Acceleration)</strong></td>
+                  <td class="p-3 text-slate-700">ตัวแปรทางกายภาพทั่วไป เช่น อุณหภูมิ ความดัน แรงดันไฟฟ้า ระดับน้ำ</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3 font-heading font-semibold text-navy-900">ตัวอย่างใช้งานจริง</td>
+                  <td class="p-3 text-slate-700">
+                    1. แขนกลอุตสาหกรรม (ควบคุมตำแหน่ง)<br/>
+                    2. จานเรดาร์หมุนติดตามเครื่องบิน<br/>
+                    <span class="text-xs text-slate-500">(หรือพวงมาลัยพาวเวอร์ไฟฟ้า)</span>
+                  </td>
+                  <td class="p-3 text-slate-700">
+                    1. เครื่องปรับอากาศควบคุมอุณหภูมิห้อง<br/>
+                    2. เครื่องรักษาระดับแรงดันไฟฟ้า (Voltage Regulator)<br/>
+                    <span class="text-xs text-slate-500">(หรือระบบ Cruise Control)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-5 text-xs sm:text-sm text-slate-400 border-t border-slate-200 bg-white mt-auto">
+    วิชา วิศวกรรมระบบควบคุม (Control System Engineering) • บทที่ 1: พื้นฐานวิศวกรรมระบบควบคุม
+  </footer>
+
+  <script>
+    // ==================== QUIZ DATA (10 QUESTIONS) ====================
+    const quizData = [
+      {
+        question: 'องค์ประกอบพื้นฐาน 3 ส่วนที่แสดงความสัมพันธ์แบบเหตุและผลของระบบควบคุมคือข้อใด?',
+        choices: [
+          'อินพุต (Input), เซนเซอร์ (Sensor), เอาต์พุต (Output)',
+          'อินพุต (Input), กระบวนการ (Process), เอาต์พุต (Output)',
+          'ตัวควบคุม (Controller), สิ่งรบกวน (Disturbance), พลานต์ (Plant)',
+          'สัญญาณอ้างอิง (Reference), ค่าผิดพลาด (Error), สัญญาณป้อนกลับ (Feedback)',
+        ],
+        correct: 1,
+        explanation: 'โครงสร้างความสัมพันธ์แบบเหตุและผลของระบบควบคุมประกอบด้วย อินพุต (วัตถุประสงค์) -> กระบวนการ (หลักที่ใช้ควบคุม) -> เอาต์พุต (ผลลัพธ์จริง)',
+      },
+      {
+        question: 'ข้อใดกล่าวถึง "ระบบควบคุมแบบเปิด (Open-loop Control System)" ได้ถูกต้องที่สุด?',
+        choices: [
+          'มีการนำสัญญาณเอาต์พุตกลับมาเปรียบเทียบกับอินพุตเพื่อลดความผิดพลาด',
+          'สามารถชดเชยผลกระทบจากสัญญาณรบกวนภายนอกได้ดี',
+          'โครงสร้างไม่ซับซ้อน ราคาประหยัด แต่ความแม่นยำต่ำเมื่อมีสิ่งรบกวน',
+          'ต้องมีอุปกรณ์ตรวจวัด (Sensor) ติดตั้งอยู่ที่ด้านเอาต์พุตเสมอ',
+        ],
+        correct: 2,
+        explanation: 'ระบบแบบเปิดไม่มีการป้อนกลับ โครงสร้างจึงเรียบง่ายและประหยัด แต่ไม่สามารถปรับแก้ตัวเองได้เมื่อมีสัญญาณรบกวน',
+      },
+      {
+        question: 'ระบบใดต่อไปนี้เป็น "ระบบควบคุมแบบปิด (Closed-loop Control System)"?',
+        choices: [
+          'เครื่องปิ้งขนมปังแบบตั้งเวลา',
+          'พัดลมตั้งโต๊ะแบบปรับระดับความแรงด้วยปุ่มกด',
+          'สปริงเกลอร์รดน้ำต้นไม้ที่ทำงานตามเวลาที่ตั้งไว้',
+          'เครื่องซักผ้าอัจฉริยะที่มีเซนเซอร์ตรวจวัดความขุ่นของน้ำเพื่อปรับรอบซัก',
+        ],
+        correct: 3,
+        explanation: 'เครื่องซักผ้าอัจฉริยะมีเซนเซอร์ตรวจสอบผลลัพธ์จริง (ความขุ่นของน้ำ) แล้วป้อนกลับมาปรับการทำงาน จึงเป็นระบบแบบปิด',
+      },
+      {
+        question: 'ในระบบควบคุมแบบปิด อุปกรณ์เปรียบเทียบ (Summing Point / Comparator) ทำหน้าที่ใด?',
+        choices: [
+          'ขยายสัญญาณควบคุมให้มีกำลังสูงขึ้นเพื่อขับเคลื่อนพลานต์',
+          'เปรียบเทียบสัญญาณอินพุตอ้างอิงกับสัญญาณป้อนกลับเพื่อหาค่าผิดพลาด (Error)',
+          'แปลงปริมาณทางกายภาพของเอาต์พุตให้เป็นสัญญาณไฟฟ้า',
+          'กรองสัญญาณรบกวนภายนอกออกจากระบบ',
+        ],
+        correct: 1,
+        explanation: 'อุปกรณ์เปรียบเทียบทำหน้าที่หาผลต่างระหว่างสัญญาณอ้างอิง (Input) กับสัญญาณป้อนกลับ (Feedback) เพื่อส่งค่าผิดพลาด (Error) ไปให้ตัวควบคุม',
+      },
+      {
+        question: 'ข้อใดคือลักษณะสำคัญของระบบ "เซอร์โวแมคคานิกส์ (Servomechanisms)"?',
+        choices: [
+          'เน้นรักษาค่าเอาต์พุต เช่น อุณหภูมิหรือความดัน ให้คงที่ตลอดเวลา',
+          'เป็นระบบควบคุมแบบเปิดที่ใช้ในงานเครื่องกลทั่วไป',
+          'เป็นระบบควบคุมแบบป้อนกลับที่เอาต์พุตอยู่ในรูปของตำแหน่ง ความเร็ว หรืออัตราเร่ง',
+          'เป็นระบบที่ไม่มีการเปลี่ยนแปลงค่าอินพุตอ้างอิงระหว่างการทำงาน',
+        ],
+        correct: 2,
+        explanation: 'Servomechanism เป็นระบบป้อนกลับที่เน้นการติดตามค่าที่เปลี่ยนแปลง โดยมีเอาต์พุตทางกลคือ ตำแหน่ง ความเร็ว หรืออัตราเร่ง',
+      },
+      {
+        question: 'ระบบใดต่อไปนี้จัดเป็น "ออโตเมติก เรคกูเรติ้ง (Automatic Regulating System)"?',
+        choices: [
+          'จานเรดาร์หมุนติดตามตำแหน่งเครื่องบิน',
+          'แขนกลอุตสาหกรรมที่เคลื่อนที่เชื่อมชิ้นงานตามพิกัด',
+          'เครื่องรักษาระดับแรงดันไฟฟ้า (Voltage Regulator)',
+          'ระบบพวงมาลัยพาวเวอร์ไฟฟ้าที่ช่วยหมุนล้อตามการหักพวงมาลัย',
+        ],
+        correct: 2,
+        explanation: 'Automatic Regulating System เน้นรักษาค่าเอาต์พุตให้คงที่ตามค่าอ้างอิง เช่น แรงดันไฟฟ้า อุณหภูมิ ความดัน หรือระดับน้ำ',
+      },
+      {
+        question: 'หากเราเหยียบคันเร่งรถยนต์ค้างไว้ในตำแหน่งเดิม (Manual Fixed Throttle) แล้วขับขึ้นทางลาดชันจนความเร็วรถตกลง เหตุการณ์นี้สะท้อนข้อจำกัดของระบบใด และทางลาดชันจัดเป็นอะไร?',
+        choices: [
+          'ระบบแบบเปิด / ทางลาดชันคือสัญญาณรบกวน (Disturbance)',
+          'ระบบแบบเปิด / ทางลาดชันคือสัญญาณป้อนกลับ (Feedback)',
+          'ระบบแบบปิด / ทางลาดชันคือค่าผิดพลาด (Error)',
+          'ระบบแบบปิด / ทางลาดชันคืออินพุตอ้างอิง (Reference Input)',
+        ],
+        correct: 0,
+        explanation: 'การเหยียบคันเร่งค้างไว้ไม่มีการป้อนกลับเพื่อชดเชยความเร็วที่ตก จึงเป็นระบบแบบเปิด และทางลาดชันคือสัญญาณรบกวนจากภายนอก',
+      },
+      {
+        question: 'ข้อใดคือข้อเสียที่อาจเกิดขึ้นได้ในระบบควบคุมแบบปิด หากออกแบบหรือปรับแต่งตัวควบคุมไม่เหมาะสม?',
+        choices: [
+          'ไม่สามารถใช้กับงานที่ต้องการความแม่นยำได้',
+          'ระบบอาจเกิดการแกว่งหรือขาดเสถียรภาพ (Instability)',
+          'ไม่สามารถตรวจจับความเปลี่ยนแปลงของเอาต์พุตได้',
+          'ระบบจะหยุดทำงานทันทีเมื่อมีสิ่งรบกวนเข้ามา',
+        ],
+        correct: 1,
+        explanation: 'แม้ว่าระบบแบบปิดจะแม่นยำและต้านทานสิ่งรบกวนได้ดี แต่มีโครงสร้างซับซ้อนกว่าและอาจเกิดการแกว่ง (Instability) ได้หากออกแบบไม่ดี',
+      },
+      {
+        question: 'ในระบบควบคุมระดับน้ำในถังด้วยลูกลอย (Float Level Control) อุปกรณ์ใดทำหน้าที่เป็น "เซนเซอร์ (Sensor)"?',
+        choices: [
+          'ถังเก็บน้ำ',
+          'ท่อจ่ายน้ำออก',
+          'ลูกลอย (Float)',
+          'ระดับน้ำเป้าหมายที่ตั้งไว้',
+        ],
+        correct: 2,
+        explanation: 'ลูกลอยทำหน้าที่ตรวจวัดระดับน้ำจริงภายในถังเพื่อส่งข้อมูลป้อนกลับไปปรับวาล์ว',
+      },
+      {
+        question: 'วิศวกรรมระบบควบคุมสามารถนำหลักการไปประยุกต์ใช้ในสาขาใดได้บ้าง?',
+        choices: [
+          'ใช้ได้เฉพาะสาขาวิศวกรรมไฟฟ้าและอิเล็กทรอนิกส์เท่านั้น',
+          'ใช้ได้เฉพาะงานเครื่องจักรกลและหุ่นยนต์ในโรงงาน',
+          'ใช้ได้เฉพาะระบบที่มีคอมพิวเตอร์ควบคุม',
+          'ใช้ได้หลากหลายสาขา ทั้งวิศวกรรมโยธา เครื่องกล การบิน ไฟฟ้า ไปจนถึงเศรษฐศาสตร์',
+        ],
+        correct: 3,
+        explanation: 'ทฤษฎีระบบควบคุมสามารถประยุกต์ใช้ได้กว้างขวางทั้งวิศวกรรมหลายแขนงและศาสตร์อื่น ๆ เช่น เศรษฐศาสตร์',
+      },
+    ];
+
+    const choiceLabels = ['ก', 'ข', 'ค', 'ง'];
+
+    // ==================== STATE ====================
+    let mode = 'practice'; // 'practice' | 'exam'
+    let currentIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let isFinished = false;
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      const part1 = document.getElementById('section-part1');
+      const part2 = document.getElementById('section-part2');
+      const btn1 = document.getElementById('tab-part1');
+      const btn2 = document.getElementById('tab-part2');
+
+      if (tab === 'part1') {
+        part1.classList.remove('hidden');
+        part2.classList.add('hidden');
+        btn1.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-teal-500 text-white shadow-md shadow-teal-900/30';
+        btn2.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white/10 text-slate-200 hover:bg-white/20';
+      } else {
+        part1.classList.add('hidden');
+        part2.classList.remove('hidden');
+        btn2.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-teal-500 text-white shadow-md shadow-teal-900/30';
+        btn1.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white/10 text-slate-200 hover:bg-white/20';
+      }
+    }
+
+    // ==================== MODE SWITCHING ====================
+    function setMode(newMode) {
+      if (mode === newMode && !isFinished) return;
+      mode = newMode;
+
+      const btnPractice = document.getElementById('mode-practice');
+      const btnExam = document.getElementById('mode-exam');
+
+      if (mode === 'practice') {
+        btnPractice.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-teal-700 shadow-sm';
+        btnExam.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        btnExam.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-teal-700 shadow-sm';
+        btnPractice.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+      }
+
+      restartQuiz();
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      const selected = userAnswers[currentIndex];
+
+      // Update counters & progress
+      document.getElementById('question-counter').textContent = `ข้อ ${currentIndex + 1} / ${quizData.length}`;
+      document.getElementById('question-num-badge').textContent = currentIndex + 1;
+      document.getElementById('question-text').textContent = q.question;
+      document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / quizData.length) * 100}%`;
+
+      // Update score / answered badges
+      const liveScoreBadge = document.getElementById('live-score-badge');
+      const examAnsweredBadge = document.getElementById('exam-answered-badge');
+
+      if (mode === 'practice') {
+        liveScoreBadge.classList.remove('hidden');
+        examAnsweredBadge.classList.add('hidden');
+        const currentScore = calculateScore();
+        liveScoreBadge.textContent = `คะแนน: ${currentScore} / ${quizData.length}`;
+      } else {
+        liveScoreBadge.classList.add('hidden');
+        examAnsweredBadge.classList.remove('hidden');
+        const answeredCount = userAnswers.filter((a) => a !== null).length;
+        examAnsweredBadge.textContent = `ตอบแล้ว: ${answeredCount} / ${quizData.length}`;
+      }
+
+      // Render choices
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = '';
+
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectChoice(idx);
+
+        let cardClass = 'w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 group ';
+        let badgeClass = 'w-8 h-8 rounded-lg font-heading font-semibold text-sm flex items-center justify-center shrink-0 transition-colors ';
+
+        if (mode === 'practice' && selected !== null) {
+          // Locked state in practice mode
+          btn.disabled = true;
+          if (idx === q.correct) {
+            cardClass += 'bg-emerald-50 border-emerald-500 text-emerald-950';
+            badgeClass += 'bg-emerald-600 text-white';
+          } else if (idx === selected && idx !== q.correct) {
+            cardClass += 'bg-red-50 border-red-400 text-red-950';
+            badgeClass += 'bg-red-500 text-white';
+          } else {
+            cardClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+            badgeClass += 'bg-slate-200 text-slate-500';
+          }
+        } else if (mode === 'exam' && selected === idx) {
+          cardClass += 'bg-teal-50 border-teal-600 text-navy-900 shadow-sm';
+          badgeClass += 'bg-teal-600 text-white';
+        } else {
+          cardClass += 'bg-white border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 text-slate-800 cursor-pointer';
+          badgeClass += 'bg-slate-100 text-slate-700 group-hover:bg-teal-600 group-hover:text-white';
+        }
+
+        btn.className = cardClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${choiceLabels[idx]}</span>
+          <span class="text-sm sm:text-base leading-relaxed pt-0.5 flex-1">${choiceText}</span>
+        `;
+        choicesContainer.appendChild(btn);
+      });
+
+      // Render Explanation Box (Practice Mode only)
+      const expBox = document.getElementById('explanation-box');
+      if (mode === 'practice' && selected !== null) {
+        const isCorrect = selected === q.correct;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
+        expBox.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-red-50', isCorrect ? 'border-emerald-200' : 'border-red-200');
+
+        const expIcon = document.getElementById('explanation-icon');
+        const expTitle = document.getElementById('explanation-title');
+        if (isCorrect) {
+          expIcon.innerHTML = `<svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          expTitle.className = 'font-heading font-semibold text-sm sm:text-base mb-1 text-emerald-800';
+          expTitle.textContent = 'ถูกต้อง!';
+        } else {
+          expIcon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          expTitle.className = 'font-heading font-semibold text-sm sm:text-base mb-1 text-red-800';
+          expTitle.textContent = `ยังไม่ถูกต้อง (เฉลย: ข้อ ${choiceLabels[q.correct]})`;
+        }
+        document.getElementById('explanation-text').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Navigation buttons
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+
+      if (mode === 'exam' && currentIndex > 0) {
+        btnPrev.classList.remove('hidden');
+      } else {
+        btnPrev.classList.add('hidden');
+      }
+
+      const isLast = currentIndex === quizData.length - 1;
+      if (mode === 'practice') {
+        btnNext.disabled = selected === null;
+        btnNext.textContent = isLast ? 'ดูสรุปผลคะแนน →' : 'ข้อถัดไป →';
+      } else {
+        btnNext.disabled = false;
+        btnNext.textContent = isLast ? 'ส่งคำตอบและดูผลคะแนน ✓' : 'ข้อถัดไป →';
+      }
+
+      // Exam Mode Quick Navigator
+      const examNavPanel = document.getElementById('exam-nav-panel');
+      if (mode === 'exam') {
+        examNavPanel.classList.remove('hidden');
+        renderExamNavDots();
+      } else {
+        examNavPanel.classList.add('hidden');
+      }
+    }
+
+    function renderExamNavDots() {
+      const dotsContainer = document.getElementById('exam-nav-dots');
+      dotsContainer.innerHTML = '';
+      quizData.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+
+        let cls = 'w-9 h-9 rounded-lg font-heading text-sm font-medium transition-all border ';
+        if (idx === currentIndex) {
+          cls += 'bg-navy-800 text-white border-navy-800 ring-2 ring-teal-400';
+        } else if (userAnswers[idx] !== null) {
+          cls += 'bg-teal-100 text-teal-800 border-teal-300';
+        } else {
+          cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+        dot.className = cls;
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function selectChoice(idx) {
+      if (mode === 'practice' && userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function calculateScore() {
+      return userAnswers.reduce((acc, ans, idx) => (ans === quizData[idx].correct ? acc + 1 : acc), 0);
+    }
+
+    // ==================== SUMMARY & REVIEW ====================
+    function showSummary() {
+      isFinished = true;
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('summary-container').classList.remove('hidden');
+      document.getElementById('review-all-container').classList.add('hidden');
+      document.getElementById('btn-review-toggle').textContent = 'ทบทวนคำตอบทั้งหมด';
+
+      const score = calculateScore();
+      const percent = Math.round((score / quizData.length) * 100);
+
+      document.getElementById('summary-score').textContent = score;
+      document.getElementById('summary-percent').textContent = `คิดเป็น ${percent}%`;
+
+      const badge = document.getElementById('summary-level-badge');
+      const msg = document.getElementById('summary-message');
+
+      if (percent >= 80) {
+        badge.className = 'inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-heading font-semibold bg-emerald-100 text-emerald-800';
+        badge.textContent = 'ระดับความเข้าใจ: ดีเยี่ยม (Excellent)';
+        msg.textContent = 'ยอดเยี่ยมมาก! คุณเข้าใจพื้นฐานวิศวกรรมระบบควบคุม ประเภทของระบบ และองค์ประกอบสำคัญได้อย่างแม่นยำ พร้อมลุยบทที่ 2 ต่อได้เลย';
+      } else if (percent >= 60) {
+        badge.className = 'inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-heading font-semibold bg-teal-100 text-teal-800';
+        badge.textContent = 'ระดับความเข้าใจ: ดี (Good)';
+        msg.textContent = 'ทำได้ดีครับ ลองกดทบทวนข้อที่ยังตอบผิดเพื่อเก็บรายละเอียดให้ครบ 100%';
+      } else {
+        badge.className = 'inline-block mt-3 px-4 py-1.5 rounded-full text-sm font-heading font-semibold bg-amber-100 text-amber-800';
+        badge.textContent = 'ระดับความเข้าใจ: ควรทบทวนเพิ่มเติม';
+        msg.textContent = 'แนะนำให้กด "ทบทวนคำตอบทั้งหมด" เพื่อดูคำอธิบายแต่ละข้อ แล้วลองทำแบบทดสอบใหม่อีกครั้งครับ';
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      quizData.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correct;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl border p-5 ${isCorrect ? 'border-emerald-200' : 'border-red-200'}`;
+
+        const userChoiceText = userAns !== null
+          ? `ข้อ ${choiceLabels[userAns]}. ${q.choices[userAns]}`
+          : 'ไม่ได้เลือกคำตอบ';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h4 class="font-heading font-semibold text-navy-900 text-sm sm:text-base">
+              ${idx + 1}. ${q.question}
+            </h4>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+              ${isCorrect ? 'ถูกต้อง' : 'ผิด'}
+            </span>
+          </div>
+          <div class="text-sm space-y-1.5 mt-3">
+            <p class="${isCorrect ? 'text-emerald-700 font-medium' : 'text-red-600 font-medium'}">
+              คำตอบของคุณ: ${userChoiceText}
+            </p>
+            ${!isCorrect ? `<p class="text-emerald-700 font-medium">เฉลยที่ถูกต้อง: ข้อ ${choiceLabels[q.correct]}. ${q.choices[q.correct]}</p>` : ''}
+            <p class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2">
+              <strong class="text-navy-800 font-heading">คำอธิบาย:</strong> ${q.explanation}
+            </p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleReviewAll() {
+      const container = document.getElementById('review-all-container');
+      const btn = document.getElementById('btn-review-toggle');
+      const isHidden = container.classList.contains('hidden');
+
+      if (isHidden) {
+        container.classList.remove('hidden');
+        btn.textContent = 'ซ่อนการทบทวนคำตอบ';
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        container.classList.add('hidden');
+        btn.textContent = 'ทบทวนคำตอบทั้งหมด';
+      }
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      isFinished = false;
+      document.getElementById('summary-container').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    // ==================== PART 2: ESSAY TOGGLE ====================
+    function toggleEssayAnswer(num) {
+      const ans = document.getElementById(`essay-ans-${num}`);
+      const btn = document.getElementById(`btn-essay-${num}`);
+      const isHidden = ans.classList.contains('hidden');
+
+      if (isHidden) {
+        ans.classList.remove('hidden');
+        btn.querySelector('span').textContent = 'ซ่อนแนวคำตอบ';
+        btn.querySelector('svg').classList.add('rotate-180');
+      } else {
+        ans.classList.add('hidden');
+        btn.querySelector('span').textContent = 'ดูแนวคำตอบ';
+        btn.querySelector('svg').classList.remove('rotate-180');
+      }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
